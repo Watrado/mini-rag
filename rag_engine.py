@@ -174,6 +174,8 @@ class MiniRAGEngine:
 
     def retrieve(self, query: str, top_k: int = 4, rrf_k: int = 60) -> List[RetrievedChunk]:
         """Hybrid retrieval combining BM25 and TF-IDF Cosine Similarity via RRF."""
+        if top_k <= 0:
+            return []
         q_tokens = tokenize(query)
         if not q_tokens:
             return []
